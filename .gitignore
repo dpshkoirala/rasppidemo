@@ -1,0 +1,12 @@
+# Yocto build output
+build-rasppidemo/tmp/
+build-rasppidemo/sstate-cache/
+build-rasppidemo/downloads/
+build-rasppidemo/cache/
+build-rasppidemo/*.log
+
+# Editor / OS junk
+.vscode/
+*~
+*.swp
+.DS_Store
