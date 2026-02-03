@@ -24,3 +24,9 @@ build-*/
 #ignore external kernel source outside the layer
 ../kernelsrc/
 ../setup.sh
+
+#ignore build folder stuff other than local.comf layers.bb
+build-*/tmp/
+build-*/sstate-cache/
+build-*/downloads/
+
