@@ -1,0 +1,26 @@
+# Yocto build artifacts (should never be committed)
+tmp/
+sstate-cache/
+cache/
+downloads/
+build-*/
+
+# Compiled kernel objects (if any accidentally present)
+*.o
+*.ko
+*.dtb
+*.dtbo
+*.img
+*.bin
+*.elf
+
+# Editor / OS files
+*.swp
+*.swo
+*.DS_Store
+*.vscode/
+.idea/
+
+#ignore external kernel source outside the layer
+../kernelsrc/
+../setup.sh
