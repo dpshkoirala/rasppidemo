@@ -5,29 +5,31 @@
 #include <dt-bindings/input/input.h>
 
 / {
-    /*
-     * GPIO-controlled LEDs
-     */
-    leds {
-        compatible = "gpio-leds";
+    compatible = "brcm,bcm2711";
 
-        user_led {
-            label = "user_led";
-            gpios = <&gpio 5 GPIO_ACTIVE_HIGH>;
-            default-state = "off";
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            leds {
+                compatible = "gpio-leds";
+
+                user_led {
+                    label = "user_led";
+                    gpios = <&gpio 5 GPIO_ACTIVE_HIGH>;
+                    default-state = "off";
+                };
+            };
+
+            gpio_keys {
+                compatible = "gpio-keys";
+
+                user_button {
+                    label = "user_button";
+                    gpios = <&gpio 27 GPIO_ACTIVE_LOW>;
+                    linux,code = <KEY_ENTER>;
+                    debounce-interval = <10>;
+                };
+            };
         };
     };
-
-    /*
-     * GPIO buttons / keys
-    */     
-    gpio_keys {
-        compatible = "gpio-keys";
-
-        user_button {
-            label = "user_button";
-            gpios = <&gpio 27 GPIO_ACTIVE_LOW>;
-            linux,code = <KEY_ENTER>;
-            debounce-interval = <10>;
-        };
-
+};
